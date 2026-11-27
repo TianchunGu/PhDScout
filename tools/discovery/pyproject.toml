@@ -1,0 +1,21 @@
+[project]
+name = "phdscout-discovery"
+version = "0.1.0"
+description = "PhDScout DM-2 OpenAlex Lead Provider V1"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "PyYAML==6.0.3",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==8.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.uv]
+package = false

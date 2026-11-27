@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><title>动态加载测试</title></head>
+  <body>
+    <div id="app"></div>
+    <script>
+      window.setTimeout(() => {
+        document.querySelector("#app").innerHTML = `
+          <main>
+            <h1>浏览器渲染完成</h1>
+            <p>这段正文只在 JavaScript 执行后出现，用于验证 auto 模式不会把 HTTP 200 和空的应用外壳误判为完整页面。</p>
+            <p>浏览器回退后，正文、链接和最终 DOM 都应能够被保存；抓取报告必须记录 Playwright 模式和稳定状态。</p>
+            <p>测试页面没有分页，渲染完成后也不再追加内容，因此浏览器能够在等待结束后确认当前文档稳定。</p>
+            <p>该 fixture 完全位于本地，不会成为持续集成对外部大学网站的依赖。</p>
+            <a href="https://example.edu/source">公开来源链接</a>
+          </main>`;
+      }, 150);
+    </script>
+  </body>
+</html>

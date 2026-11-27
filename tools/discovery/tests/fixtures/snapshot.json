@@ -1,0 +1,83 @@
+{
+  "format": "phdscout-openalex-snapshot-v1",
+  "provider": "OpenAlex",
+  "provider_base": "https://api.openalex.org",
+  "retrieved_at": "2026-09-04T00:00:00+00:00",
+  "query_manifest": {
+    "format": "phdscout-openalex-query-v1",
+    "corpus": "core",
+    "institution_ids": [
+      "https://openalex.org/I100",
+      "https://openalex.org/I200"
+    ],
+    "from_year": 2022,
+    "to_year": 2026,
+    "queries": [
+      {"id": "gpu", "search": "GPU computing"},
+      {"id": "hpc", "search": "high performance computing"}
+    ],
+    "per_page": 100,
+    "max_pages_per_query": 2
+  },
+  "query_executions": [
+    {"query_id": "gpu", "pages_fetched": 2, "source_record_count": 3, "truncated": true, "query_execution_complete_within_manifest_bounds": true},
+    {"query_id": "hpc", "pages_fetched": 1, "source_record_count": 2, "truncated": false, "query_execution_complete_within_manifest_bounds": true}
+  ],
+  "pages_fetched": 3,
+  "source_record_count": 5,
+  "unique_work_count": 4,
+  "truncated": true,
+  "works": [
+    {
+      "openalex_work_id": "https://openalex.org/W1",
+      "title": "GPU  Kernels",
+      "publication_year": 2025,
+      "doi": "https://doi.org/10.1/gpu",
+      "type": "article",
+      "matched_query_ids": ["hpc", "gpu"],
+      "authorships": [
+        {"author_id": "https://openalex.org/A1", "display_name": "Wei Zhang", "orcid": "", "institutions": [{"id": "https://openalex.org/I100", "display_name": "Target One"}]},
+        {"author_id": "https://openalex.org/A2", "display_name": "Outside Coauthor", "orcid": "", "institutions": [{"id": "https://openalex.org/I999", "display_name": "Outside University"}]}
+      ]
+    },
+    {
+      "openalex_work_id": "https://openalex.org/W2",
+      "title": "Parallel Systems",
+      "publication_year": 2026,
+      "doi": "",
+      "type": "proceedings-article",
+      "matched_query_ids": ["hpc"],
+      "authorships": [
+        {"author_id": "https://openalex.org/A1", "display_name": "Wei Zhang", "orcid": "https://orcid.org/0000-0000-0000-0001", "institutions": [{"id": "https://openalex.org/I100", "display_name": "Target One"}]},
+        {"author_id": "", "display_name": "No ID", "orcid": "", "institutions": [{"id": "https://openalex.org/I100", "display_name": "Target One"}]}
+      ]
+    },
+    {
+      "openalex_work_id": "https://openalex.org/W3",
+      "title": "Heterogeneous Runtime",
+      "publication_year": 2024,
+      "doi": "",
+      "type": "article",
+      "matched_query_ids": ["gpu"],
+      "authorships": [
+        {"author_id": "https://openalex.org/A3", "display_name": "Wei Zhang", "orcid": "", "institutions": [{"id": "https://openalex.org/I100", "display_name": "Target One"}, {"id": "https://openalex.org/I200", "display_name": "Target Two"}]}
+      ]
+    },
+    {
+      "openalex_work_id": "https://openalex.org/W4",
+      "title": "Exact Repo Hint",
+      "publication_year": 2023,
+      "doi": "",
+      "type": "article",
+      "matched_query_ids": ["gpu"],
+      "authorships": [
+        {"author_id": "https://openalex.org/A4", "display_name": "林知行", "orcid": "", "institutions": [{"id": "https://openalex.org/I200", "display_name": "Target Two"}]},
+        "malformed"
+      ]
+    }
+  ],
+  "warnings": [
+    {"code": "TRUNCATED_QUERY", "query_id": "gpu", "work_id": "", "detail": "max_pages_per_query reached with next_cursor"},
+    {"code": "MALFORMED_AUTHORSHIP", "query_id": "gpu", "work_id": "https://openalex.org/W4", "detail": "index=1"}
+  ]
+}

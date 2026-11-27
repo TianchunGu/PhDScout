@@ -1,0 +1,9 @@
+{
+  "format": "phdscout-dm4-screening-policy-v1",
+  "scope_unit": "浙江大学",
+  "profile_version": 2,
+  "batch_size": 2,
+  "recent_year_cutoff": 2024,
+  "direct_query_ids": ["gpu", "hpc"],
+  "adjacent_query_ids": ["distributed"]
+}

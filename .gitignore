@@ -1,0 +1,14 @@
+.DS_Store
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/recent-files-obsidian/data.json
+.obsidian/graph.json
+.trash/
+.venv*/
+**/.cache/web-audit/
+**/__pycache__/
+.pytest_cache/
+.workbuddy/
+.playwright-mcp/
+/raw/
+/.local-private/

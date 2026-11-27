@@ -1,0 +1,56 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("03-Advisors")
+    - type == "advisor"
+formulas:
+  advisor: file.asLink()
+  school_ro: school
+  priority_ro: priority
+  status_ro: status
+  blocker_ro: hard_blocker_status
+  veto_ro: veto_risk_status
+  next_action_date_ro: next_action_date
+  next_action_ro: next_action
+properties:
+  formula.advisor:
+    displayName: 导师
+  formula.school_ro:
+    displayName: 学校
+  formula.priority_ro:
+    displayName: 优先级
+  formula.status_ro:
+    displayName: 状态
+  formula.blocker_ro:
+    displayName: Hard Blocker
+  formula.veto_ro:
+    displayName: Veto Risk
+  formula.next_action_date_ro:
+    displayName: 下一行动日期
+  formula.next_action_ro:
+    displayName: 下一步
+views:
+  - type: table
+    name: P1 重点推进
+    filters: priority == "P1"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 准备联系（canonical）
+    filters: status == "准备联系"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro

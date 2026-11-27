@@ -1,0 +1,16 @@
+{
+  "format": "phdscout-openalex-query-v1",
+  "corpus": "core",
+  "institution_ids": [
+    "https://openalex.org/I100",
+    "https://openalex.org/I200"
+  ],
+  "from_year": 2022,
+  "to_year": 2026,
+  "queries": [
+    {"id": "gpu", "search": "GPU computing"},
+    {"id": "hpc", "search": "high performance computing"}
+  ],
+  "per_page": 100,
+  "max_pages_per_query": 2
+}

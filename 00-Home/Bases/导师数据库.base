@@ -1,0 +1,215 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("03-Advisors")
+    - type == "advisor"
+formulas:
+  advisor: file.asLink()
+  school_ro: school
+  college_ro: college
+  priority_ro: priority
+  status_ro: status
+  investigation_ro: investigation_status
+  score_ro: score_total
+  confidence_ro: score_confidence
+  blocker_ro: hard_blocker_status
+  veto_ro: veto_risk_status
+  last_checked_ro: last_checked
+  next_action_date_ro: next_action_date
+  next_action_ro: next_action
+properties:
+  formula.advisor:
+    displayName: 导师
+  formula.school_ro:
+    displayName: 学校
+  formula.college_ro:
+    displayName: 学院
+  formula.priority_ro:
+    displayName: 优先级
+  formula.status_ro:
+    displayName: 状态
+  formula.investigation_ro:
+    displayName: 调查状态
+  formula.score_ro:
+    displayName: 总分
+  formula.confidence_ro:
+    displayName: 评分可信度
+  formula.blocker_ro:
+    displayName: Hard Blocker
+  formula.veto_ro:
+    displayName: Veto Risk
+  formula.last_checked_ro:
+    displayName: 最近核验
+  formula.next_action_date_ro:
+    displayName: 下一行动日期
+  formula.next_action_ro:
+    displayName: 下一步
+views:
+  - type: table
+    name: 全部导师
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.college_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.confidence_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.last_checked_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: P1
+    filters: priority == "P1"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.college_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.confidence_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.last_checked_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 准备联系
+    filters: status == "准备联系"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.college_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.confidence_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.last_checked_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 近期行动
+    filters:
+      and:
+        - if(next_action_date, next_action_date <= today() + "90d", false)
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.college_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.confidence_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.last_checked_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 风险未闭合
+    filters:
+      or:
+        - hard_blocker_status == "UNRESOLVED"
+        - veto_risk_status == "UNRESOLVED"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.college_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.confidence_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.last_checked_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 全部风险 / 未决
+    filters:
+      or:
+        - hard_blocker_status == "PRESENT"
+        - hard_blocker_status == "UNRESOLVED"
+        - veto_risk_status == "PRESENT"
+        - veto_risk_status == "UNRESOLVED"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.next_action_ro
+  - type: table
+    name: 行动已到期
+    filters: if(next_action_date, next_action_date <= today(), false)
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 仅超30天未核验
+    filters:
+      and:
+        - if(last_checked, last_checked <= today() - "30d", false)
+        - if(next_action_date, next_action_date > today(), true)
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.priority_ro
+      - formula.status_ro
+      - formula.last_checked_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: P2 未完成调查
+    filters:
+      and:
+        - priority == "P2"
+        - investigation_status != "COMPLETE"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro
+  - type: table
+    name: 已完成调查
+    filters: investigation_status == "COMPLETE"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.status_ro
+      - formula.priority_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.confidence_ro
+      - formula.blocker_ro
+      - formula.veto_ro
+      - formula.next_action_ro
+  - type: table
+    name: P3 / Future Watch
+    filters: priority == "P3"
+    order:
+      - formula.advisor
+      - formula.school_ro
+      - formula.status_ro
+      - formula.investigation_ro
+      - formula.score_ro
+      - formula.next_action_date_ro
+      - formula.next_action_ro

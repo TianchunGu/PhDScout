@@ -1,0 +1,20 @@
+[project]
+name = "phdscout-validate"
+version = "0.1.0"
+description = "PhDScout knowledge-base deterministic validator (local-first, offline, read-only)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "PyYAML==6.0.3",
+]
+
+[dependency-groups]
+dev = [
+  "pytest==8.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv]
+package = false

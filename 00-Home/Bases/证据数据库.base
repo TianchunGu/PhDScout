@@ -1,0 +1,139 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("05-Evidence")
+    - type == "evidence"
+formulas:
+  evidence: file.asLink()
+  subject_ro: subject
+  subject_type_ro: subject_type
+  evidence_mode_ro: evidence_mode
+  source_type_ro: source_type
+  publisher_ro: publisher
+  reliability_ro: reliability
+  currentness_ro: currentness
+  retrieved_at_ro: retrieved_at
+  admission_cycle_ro: admission_cycle
+  web_audit_status_ro: web_audit_status
+  claim_tags_ro: claim_tags
+properties:
+  formula.evidence:
+    displayName: Evidence
+  formula.subject_ro:
+    displayName: 主体
+  formula.subject_type_ro:
+    displayName: 主体类型
+  formula.evidence_mode_ro:
+    displayName: Evidence 模式
+  formula.source_type_ro:
+    displayName: 来源类型
+  formula.publisher_ro:
+    displayName: 发布方
+  formula.reliability_ro:
+    displayName: 可信度
+  formula.currentness_ro:
+    displayName: 当前性
+  formula.retrieved_at_ro:
+    displayName: 获取日期
+  formula.admission_cycle_ro:
+    displayName: 招生周期
+  formula.web_audit_status_ro:
+    displayName: 网页审计状态
+  formula.claim_tags_ro:
+    displayName: Claim Tags
+views:
+  - type: table
+    name: 全部 Evidence
+    order:
+      - formula.evidence
+      - formula.subject_ro
+      - formula.subject_type_ro
+      - formula.evidence_mode_ro
+      - formula.source_type_ro
+      - formula.publisher_ro
+      - formula.reliability_ro
+      - formula.currentness_ro
+      - formula.retrieved_at_ro
+      - formula.admission_cycle_ro
+      - formula.web_audit_status_ro
+      - formula.claim_tags_ro
+  - type: table
+    name: Current
+    filters: currentness == "CURRENT"
+    order:
+      - formula.evidence
+      - formula.subject_ro
+      - formula.subject_type_ro
+      - formula.evidence_mode_ro
+      - formula.source_type_ro
+      - formula.publisher_ro
+      - formula.reliability_ro
+      - formula.currentness_ro
+      - formula.retrieved_at_ro
+      - formula.admission_cycle_ro
+      - formula.web_audit_status_ro
+      - formula.claim_tags_ro
+  - type: table
+    name: 2027 Admissions
+    filters: admission_cycle == "2027"
+    order:
+      - formula.evidence
+      - formula.subject_ro
+      - formula.subject_type_ro
+      - formula.evidence_mode_ro
+      - formula.source_type_ro
+      - formula.publisher_ro
+      - formula.reliability_ro
+      - formula.currentness_ro
+      - formula.retrieved_at_ro
+      - formula.admission_cycle_ro
+      - formula.web_audit_status_ro
+      - formula.claim_tags_ro
+  - type: table
+    name: SOURCE
+    filters: evidence_mode == "SOURCE"
+    order:
+      - formula.evidence
+      - formula.subject_ro
+      - formula.subject_type_ro
+      - formula.evidence_mode_ro
+      - formula.source_type_ro
+      - formula.publisher_ro
+      - formula.reliability_ro
+      - formula.currentness_ro
+      - formula.retrieved_at_ro
+      - formula.admission_cycle_ro
+      - formula.web_audit_status_ro
+      - formula.claim_tags_ro
+  - type: table
+    name: SYNTHESIS
+    filters: evidence_mode == "SYNTHESIS"
+    order:
+      - formula.evidence
+      - formula.subject_ro
+      - formula.subject_type_ro
+      - formula.evidence_mode_ro
+      - formula.source_type_ro
+      - formula.publisher_ro
+      - formula.reliability_ro
+      - formula.currentness_ro
+      - formula.retrieved_at_ro
+      - formula.admission_cycle_ro
+      - formula.web_audit_status_ro
+      - formula.claim_tags_ro
+  - type: table
+    name: 最近30天
+    filters: if(retrieved_at, retrieved_at >= today() - "30d", false)
+    order:
+      - formula.evidence
+      - formula.subject_ro
+      - formula.subject_type_ro
+      - formula.evidence_mode_ro
+      - formula.source_type_ro
+      - formula.publisher_ro
+      - formula.reliability_ro
+      - formula.currentness_ro
+      - formula.retrieved_at_ro
+      - formula.admission_cycle_ro
+      - formula.web_audit_status_ro
+      - formula.claim_tags_ro

@@ -1,0 +1,26 @@
+{
+  "schema": "xiaohongshu-upstream-lock-v1",
+  "repository": "xpzouying/xiaohongshu-mcp",
+  "tag": "v2.5.5",
+  "commit": "a5c8f7799980ba1fdd501999843eb2d17e4c9a9f",
+  "license": "Apache-2.0",
+  "verified_on": "2026-10-17",
+  "browser_version": "148.0.7778.215",
+  "browser_note": "上游首次启动会从其 CDN 下载独立浏览器；未固定该下载归档的哈希，不宣称签名或可复现构建保证。",
+  "platforms": {
+    "darwin-arm64": {
+      "server": {
+        "name": "xiaohongshu-mcp-darwin-arm64",
+        "asset_id": 582035749,
+        "size": 16396466,
+        "sha256": "fad3633fda4a8060e66e2941bc8fc5460326c7cb4e58a32485a9e2c9408e95a8"
+      },
+      "login": {
+        "name": "xiaohongshu-login-darwin-arm64",
+        "asset_id": 582035754,
+        "size": 11714898,
+        "sha256": "0cd6ae3ae395521ee417652dd82366b42deb96611f462b1fbba6129f4a9bd92e"
+      }
+    }
+  }
+}

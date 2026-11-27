@@ -1,0 +1,29 @@
+{
+  "format": "phdscout-openalex-leads-v1",
+  "provider": "OpenAlex",
+  "source_snapshot_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "leads": [
+    {
+      "provider": "OpenAlex",
+      "author_id": "https://openalex.org/A9000000001",
+      "display_name": "Fixture One",
+      "matched_query_ids": ["gpu", "hpc"],
+      "matched_query_count": 2,
+      "matched_work_count": 2,
+      "matched_work_ids": ["https://openalex.org/W1", "https://openalex.org/W2"],
+      "latest_matched_year": 2025,
+      "repo_name_matches": []
+    },
+    {
+      "provider": "OpenAlex",
+      "author_id": "https://openalex.org/A9000000002",
+      "display_name": "Fixture Two",
+      "matched_query_ids": ["distributed"],
+      "matched_query_count": 1,
+      "matched_work_count": 1,
+      "matched_work_ids": ["https://openalex.org/W3"],
+      "latest_matched_year": 2024,
+      "repo_name_matches": []
+    }
+  ]
+}
